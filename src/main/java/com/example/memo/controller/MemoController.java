@@ -71,7 +71,7 @@ public class MemoController {
             );
         }
     }
-
+/*수정 update 26.08.12*/
     @DeleteMapping("{id}")
     public Long deleteMemo(@PathVariable Long id) {
 
