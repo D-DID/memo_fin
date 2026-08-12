@@ -13,21 +13,16 @@ import java.util.Map;
 @RestController
 @RequestMapping("api/memos")
 public class MemoController {
-
-    // 임시 데이터베이스 (HashMap 활용)
+    // 임시 데이터베이스 (내장 메모리인 해시맵 활용)
     private final Map<Long, Memo> memoList = new HashMap<>();
 
     @PostMapping
     public MemoResponseDto createMemo(@RequestBody MemoRequestDto memoRequestDto) {
-
         // RequestDto -> Entity 변환
         Memo memo = new Memo(memoRequestDto);
 
-        // 현재 저장된 Memo들의 최대 id 체크
-        Long maxId = memoList.size() > 0
-                ? Collections.max(memoList.keySet()) + 1
-                : 1;
-
+        // (암시) 현재 저장된 Memo들의 최대 id 체크
+        Long maxId = memoList.size() > 0 ? Collections.max(memoList.keySet()) + 1 : 1;
         memo.setId(maxId);
 
         // DB 저장
@@ -35,7 +30,6 @@ public class MemoController {
 
         // Entity -> ResponseDto 변환
         MemoResponseDto memoResponseDto = new MemoResponseDto(memo);
-
         return memoResponseDto;
     }
 
