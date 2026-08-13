@@ -3,7 +3,6 @@ package com.example.memo.controller;
 import com.example.memo.dto.MemoRequestDto;
 import com.example.memo.dto.MemoResponseDto;
 import com.example.memo.service.MemoService;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -11,21 +10,19 @@ import java.util.List;
 @RestController
 @RequestMapping("api/memos")
 public class MemoController {
-    private final JdbcTemplate jdbcTemplate;
+    private final MemoService memoService;
 
-    public MemoController(JdbcTemplate jdbcTemplate) {
-        this.jdbcTemplate = jdbcTemplate;
+    public MemoController(MemoService memoService) {
+        this.memoService = memoService;
     }
 
     @PostMapping
     public MemoResponseDto createMemo(@RequestBody MemoRequestDto memoRequestDto) {
-        MemoService memoService = new MemoService(jdbcTemplate);
         return memoService.createMemo(memoRequestDto);
     }
 
     @GetMapping
     public List<MemoResponseDto> getMemos() {
-        MemoService memoService = new MemoService(jdbcTemplate);
         return memoService.getMemos();
     }
 
@@ -33,13 +30,11 @@ public class MemoController {
     public Long updateMemo(
             @PathVariable Long id,
             @RequestBody MemoRequestDto memoRequestDto) {
-        MemoService memoService = new MemoService(jdbcTemplate);
         return memoService.updateMemo(id, memoRequestDto);
     }
 
     @DeleteMapping("{id}")
     public Long deleteMemo(@PathVariable Long id) {
-        MemoService memoService = new MemoService(jdbcTemplate);
         return memoService.deleteMemo(id);
     }
 }
