@@ -1,4 +1,4 @@
-package com.example.memo.dto;
+package com.meta.memo.dto;
 
 import lombok.Getter;
 

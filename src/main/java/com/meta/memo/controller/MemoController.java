@@ -1,8 +1,8 @@
-package com.example.memo.controller;
+package com.meta.memo.controller;
 
-import com.example.memo.dto.MemoRequestDto;
-import com.example.memo.dto.MemoResponseDto;
-import com.example.memo.service.MemoService;
+import com.meta.memo.dto.MemoRequestDto;
+import com.meta.memo.dto.MemoResponseDto;
+import com.meta.memo.service.MemoService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
