@@ -204,6 +204,43 @@
         #cards-box {
             margin-top: 12px;
         }
+
+        .area-search {
+            width: 538px;
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .area-search input {
+            flex: 1;
+            height: 44px;
+            border-radius: 5px;
+            border: none;
+            padding: 0 15px;
+            font-family: 'Spoqa Han Sans';
+            font-size: 14px;
+        }
+
+        .area-search button {
+            height: 44px;
+            padding: 0 18px;
+            border: none;
+            border-radius: 5px;
+            color: #ffffff;
+            font-family: 'Spoqa Han Sans';
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .area-search .btn-search {
+            background-color: #339af0;
+        }
+
+        .area-search .btn-back {
+            background-color: #2f9e44;
+        }
     </style>
     <script>
         // 사용자가 내용을 올바르게 입력하였는지 확인합니다.
@@ -308,6 +345,38 @@
             $('#cards-box').append(tempHtml);
         }
 
+        // 키워드로 메모를 검색합니다.
+        function searchMemos() {
+            let keyword = $('#keyword').val().trim();
+
+            if (keyword === '') {
+                alert('검색어를 입력해주세요');
+                return;
+            }
+
+            // 1. 기존 메모 목록을 지웁니다.
+            $('#cards-box').empty();
+
+            // 2. GET /api/memos/contents?keyword= 로 검색 결과를 불러와서 HTML로 붙입니다.
+            $.ajax({
+                type: 'GET',
+                url: `/api/memos/contents?keyword=${encodeURIComponent(keyword)}`,
+                success: function (response) {
+                    if (response.length === 0) {
+                        alert('검색 결과가 없습니다');
+                    }
+                    for (let i = 0; i < response.length; i++) {
+                        let message = response[i];
+                        let id = message['id'];
+                        let username = message['username'];
+                        let contents = message['contents'];
+                        let modifiedAt = message['modifiedAt'];
+                        addHTML(id, username, contents, modifiedAt);
+                    }
+                }
+            })
+        }
+
         // 메모를 생성합니다.
         function writePost() {
             // 1. 작성한 메모를 불러옵니다.
@@ -391,6 +460,11 @@
         <p>
             공유하고 싶은 소식을 입력해주세요.
         </p>
+    </div>
+    <div class="area-search">
+        <input type="text" id="keyword" placeholder="검색어를 입력해주세요">
+        <button class="btn-search" onclick="searchMemos()">Search</button>
+        <button class="btn-back" onclick="getMessages()">Back to List</button>
     </div>
     <div class="area-write">
         <textarea class="field" placeholder="공유하고 싶은 소식을 입력해주세요" name="contents" id="contents" cols="30"

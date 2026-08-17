@@ -34,6 +34,12 @@ public class MemoService {
         return responseDtoList;
     }
 
+    @Transactional(readOnly = true)
+    public List<MemoResponseDto> getMemosByKeyword(String keyword) {
+        return memoRepository.findByContentsContainingOrderByModifiedAtDesc(keyword)
+                .stream().map(MemoResponseDto::new).toList();
+    }
+
     @Transactional
     public Long updateMemo(Long id, MemoRequestDto memoRequestDto) {
         Memo foundMemo = findById(id);
